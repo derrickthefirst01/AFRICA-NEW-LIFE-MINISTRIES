@@ -1,0 +1,60 @@
+{
+  "id": "/",
+  "name": "Africa New Life Ministries — Bugesera Branch",
+  "short_name": "ANLM Bugesera",
+  "description": "Sharing God's love, empowering children, strengthening families, and transforming communities in Bugesera, Rwanda.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#F8F5EE",
+  "theme_color": "#0D1B2A",
+  "categories": ["education", "nonprofit", "lifestyle"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Give Now",
+      "short_name": "Give",
+      "description": "Support the ministry in Bugesera",
+      "url": "/give",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Programs",
+      "short_name": "Programs",
+      "description": "Explore the branch programs",
+      "url": "/programs",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Contact",
+      "short_name": "Contact",
+      "description": "Reach the Bugesera branch team",
+      "url": "/contact",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
