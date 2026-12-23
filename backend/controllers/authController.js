@@ -38,4 +38,29 @@ const me = asyncHandler(async (req, res) => {
   res.json({ user: req.user.toJSON() });
 });
 
-module.exports = { login, logout, me };
+// Staff can update only their own sign-in email/password after confirming their current password.
+const updateMyAccount = asyncHandler(async (req, res) => {
+  const { email, currentPassword, newPassword } = req.body;
+  const user = await User.findById(req.user._id).select('+passwordHash');
+  if (!user || !user.active) throw new ApiError(401, 'Your account is unavailable. Please sign in again.');
+
+  if (!(await user.comparePassword(currentPassword))) {
+    throw new ApiError( currentPassword ?  currentPassword.length ? 401 : 400 : 400, 'Current password is incorrect or missing.');
+  }
+
+  if (email !== undefined) {
+    const normalizedEmail = String(email).trim().toLowerCase();
+    const existing = await User.findOne({ email: normalizedEmail, _id: { $ne: user._id } });
+    if (existing) throw new ApiError(409, 'That email address is already used by another account.');
+    user.email = normalizedEmail;
+  }
+
+  if (newPassword) await user.setPassword(newPassword);
+  await user.save();
+
+  // Refresh the session token so the account remains signed in after the change.
+  res.cookie(COOKIE_NAME, signToken(user), cookieOptions());
+  res.json({ message: 'Your account details have been updated.', user: user.toJSON() });
+});
+
+module.exports = { login, logout, me, updateMyAccount };
