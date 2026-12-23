@@ -24,6 +24,7 @@ import ManageImpact from './pages/admin/ManageImpact';
 import ManageMessages from './pages/admin/ManageMessages';
 import ManageUsers from './pages/admin/ManageUsers';
 import ManageSettings from './pages/admin/ManageSettings';
+import AccountSecurity from './pages/admin/AccountSecurity';
 import { ToastProvider } from './context/ToastContext';
 import { AuthProvider } from './context/AuthContext';
 import { SiteSettingsProvider } from './context/SiteSettingsContext';
@@ -64,6 +65,7 @@ export default function App() {
                 }
               >
                 <Route index element={<Dashboard />} />
+                <Route path="account" element={<AccountSecurity />} />
                 <Route
                   path="programs"
                   element={
