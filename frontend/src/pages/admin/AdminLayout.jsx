@@ -13,6 +13,7 @@ import {
   Settings,
   Users,
   BookOpen,
+  ShieldCheck,
   X,
 } from 'lucide-react';
 import Logo from '../../components/Logo';
@@ -54,6 +55,7 @@ const NAVIGATION = [
     items: [
       { label: 'Staff Users', to: '/admin/users', icon: Users, can: canManageUsers },
       { label: 'Website Settings', to: '/admin/settings', icon: Settings, can: canManageSettings },
+      { label: 'My Account', to: '/admin/account', icon: ShieldCheck },
     ],
   },
 ];
