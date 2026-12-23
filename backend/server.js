@@ -11,6 +11,7 @@ const cookieParser = require('cookie-parser');
 
 const connectDB = require('./config/db');
 const ensureSettings = require('./utils/ensureSettings');
+const ensureBranchAdmin = require('./utils/ensureBranchAdmin');
 const mongoSanitize = require('./utils/mongoSanitize');
 const { notFound, errorHandler } = require('./middleware/errorMiddleware');
 const ApiError = require('./utils/ApiError');
@@ -113,6 +114,7 @@ async function start() {
   try {
     await connectDB();
     await ensureSettings();
+    await ensureBranchAdmin();
 
     const server = app.listen(PORT, () => {
       console.log(`[server] API running at http://localhost:${PORT}`);
