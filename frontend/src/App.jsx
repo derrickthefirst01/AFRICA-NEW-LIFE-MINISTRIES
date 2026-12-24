@@ -12,6 +12,8 @@ import NewsEvents from './pages/NewsEvents';
 import NewsDetail from './pages/NewsDetail';
 import Contact from './pages/Contact';
 import Give from './pages/Give';
+import DeveloperTeam from './pages/DeveloperTeam';
+import ManageDeveloperTeam from './pages/admin/ManageDeveloperTeam';
 import NotFound from './pages/NotFound';
 import AdminLogin from './pages/admin/AdminLogin';
 import AdminLayout from './pages/admin/AdminLayout';
@@ -51,6 +53,7 @@ export default function App() {
                 <Route path="news/:slug" element={<NewsDetail />} />
                 <Route path="contact" element={<Contact />} />
                 <Route path="give" element={<Give />} />
+                <Route path="developers" element={<DeveloperTeam />} />
                 <Route path="*" element={<NotFound />} />
               </Route>
 
