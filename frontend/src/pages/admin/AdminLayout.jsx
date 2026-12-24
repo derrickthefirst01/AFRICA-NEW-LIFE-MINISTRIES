@@ -13,6 +13,7 @@ import {
   Settings,
   Users,
   BookOpen,
+  Code2,
   ShieldCheck,
   X,
 } from 'lucide-react';
@@ -40,6 +41,7 @@ const NAVIGATION = [
     section: 'Content',
     items: [
       { label: 'Programs', to: '/admin/programs', icon: BookOpen, can: canManagePrograms },
+      { label: 'Developer Team', to: '/admin/developer-team', icon: Code2, can: canManagePrograms },
       { label: 'Gallery', to: '/admin/gallery', icon: Images, can: canEditContent },
       { label: 'News', to: '/admin/news', icon: Newspaper, can: canEditContent },
       { label: 'Events', to: '/admin/events', icon: CalendarDays, can: canEditContent },
