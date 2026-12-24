@@ -15,7 +15,7 @@ const developerTeamSchema = new mongoose.Schema({
   title: { type: String, trim: true, default: 'Developer Team' },
   intro: { type: String, trim: true, default: 'Meet the team behind this website.' },
   contactHeading: { type: String, trim: true, default: 'Get in Touch' },
-  published: { type: Boolean, default: false },
+  published: { type: Boolean, default: true },
   deleted: { type: Boolean, default: false },
   members: { type: [memberSchema], default: [] },
 }, { timestamps: true, minimize: false });
