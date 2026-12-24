@@ -68,6 +68,14 @@ export default function App() {
                 }
               >
                 <Route index element={<Dashboard />} />
+                <Route
+                  path="developer-team"
+                  element={
+                    <ProtectedRoute roles={CONTENT_ADMINS}>
+                      <ManageDeveloperTeam />
+                    </ProtectedRoute>
+                  }
+                />
                 <Route path="account" element={<AccountSecurity />} />
                 <Route
                   path="programs"
