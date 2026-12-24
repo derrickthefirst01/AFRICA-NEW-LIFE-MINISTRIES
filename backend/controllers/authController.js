@@ -45,7 +45,7 @@ const updateMyAccount = asyncHandler(async (req, res) => {
   if (!user || !user.active) throw new ApiError(401, 'Your account is unavailable. Please sign in again.');
 
   if (!(await user.comparePassword(currentPassword))) {
-    throw new ApiError( currentPassword ?  currentPassword.length ? 401 : 400 : 400, 'Current password is incorrect or missing.');
+    throw new ApiError(401, 'Current password is incorrect.');
   }
 
   if (email !== undefined) {
