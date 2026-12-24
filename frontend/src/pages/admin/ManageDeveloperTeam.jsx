@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import AdminPageHeader from '../../components/admin/AdminPageHeader';
 import ConfirmDialog from '../../components/admin/ConfirmDialog';
 import Loading from '../../components/Loading';
+import ImageField from '../../components/admin/ImageField';
 import api, { apiError } from '../../services/api';
 import { useToast } from '../../context/ToastContext';
 
@@ -75,7 +76,7 @@ export default function ManageDeveloperTeam() {
           <label><span className="admin-label">Role</span><input className="admin-input" value={member.role} onChange={e=>changeMember(index,'role',e.target.value)}/></label>
           <label><span className="admin-label">Email</span><input type="email" className="admin-input" value={member.email} onChange={e=>changeMember(index,'email',e.target.value)}/></label>
           <label><span className="admin-label">Phone</span><input className="admin-input" value={member.phone} onChange={e=>changeMember(index,'phone',e.target.value)}/></label>
-          <label className="sm:col-span-2"><span className="admin-label">Photo URL or uploaded image path</span><input className="admin-input" placeholder="/uploads/filename.jpg or https://…" value={member.photo} onChange={e=>changeMember(index,'photo',e.target.value)}/></label>
+          <div className="sm:col-span-2"><ImageField value={member.photo} onChange={value=>changeMember(index,'photo',value)} label="Profile photo" /></div>
           <label className="sm:col-span-2"><span className="admin-label">Biography</span><textarea rows="3" className="admin-input" value={member.bio} onChange={e=>changeMember(index,'bio',e.target.value)}/></label>
           <label className="sm:col-span-2"><span className="admin-label">Skills (comma-separated)</span><input className="admin-input" value={skillsText[index] ?? (member.skills || []).join(', ')} onChange={e=>setSkillsText(current=>({...current,[index]:e.target.value}))}/></label>
         </div>
