@@ -28,6 +28,7 @@ const userRoutes = require('./routes/userRoutes');
 const settingsRoutes = require('./routes/settingsRoutes');
 const statsRoutes = require('./routes/statsRoutes');
 const uploadRoutes = require('./routes/uploadRoutes');
+const developerTeamRoutes = require('./routes/developerTeamRoutes');
 
 if (!process.env.JWT_SECRET) {
   console.error('[startup] JWT_SECRET is missing. Copy backend/.env.example to backend/.env and configure it.');
@@ -104,6 +105,7 @@ app.use('/api/users', userRoutes);
 app.use('/api/settings', settingsRoutes);
 app.use('/api/stats', statsRoutes);
 app.use('/api/uploads', uploadRoutes);
+app.use('/api/developers', developerTeamRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
