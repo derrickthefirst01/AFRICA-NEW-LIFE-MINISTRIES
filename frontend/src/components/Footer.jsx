@@ -18,6 +18,7 @@ const EXPLORE_LINKS = [
   { label: 'Programs', to: '/programs' },
   { label: 'Gallery', to: '/gallery' },
   { label: 'News & Events', to: '/news' },
+  { label: 'Developer Team', to: '/developers' },
   { label: 'Contact', to: '/contact' },
 ];
 
