@@ -30,6 +30,7 @@ const NAV_ITEMS = [
   { label: 'Gallery', to: '/gallery' },
   { label: 'News & Events', to: '/news' },
   { label: 'Contact', to: '/contact' },
+  { label: 'Developer Team', to: '/developers' },
 ];
 
 function isItemActive(item, pathname) {
