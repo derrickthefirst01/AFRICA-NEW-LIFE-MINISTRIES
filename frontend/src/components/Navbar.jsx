@@ -14,6 +14,7 @@ import {
 import Logo from './Logo';
 import SocialLinks from './SocialLinks';
 import { useSiteSettings } from '../context/SiteSettingsContext';
+import api from '../services/api';
 
 const NAV_ITEMS = [
   { label: 'Home', to: '/' },
@@ -49,10 +50,15 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [openMenu, setOpenMenu] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [developerPageVisible, setDeveloperPageVisible] = useState(false);
   const navRef = useRef(null);
 
   const isHome = pathname === '/';
   const transparent = isHome && !scrolled && !mobileOpen;
+
+  useEffect(() => {
+    api.get('/developers').then(() => setDeveloperPageVisible(true)).catch(() => setDeveloperPageVisible(false));
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 18);
@@ -160,7 +166,7 @@ export default function Navbar() {
           <Logo light={transparent} onDark={transparent} />
 
           <nav aria-label="Main navigation" className="hidden items-center gap-5 lg:flex xl:gap-7">
-            {NAV_ITEMS.map((item) =>
+            {NAV_ITEMS.filter((item) => item.to !== '/developers' || developerPageVisible).map((item) =>
               item.children ? (
                 <div
                   key={item.label}
