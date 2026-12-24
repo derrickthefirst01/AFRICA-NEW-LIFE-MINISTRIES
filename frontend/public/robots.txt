@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://africa-new-life-ministries-website.onrender.com/sitemap.xml
