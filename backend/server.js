@@ -27,6 +27,7 @@ const messageRoutes = require('./routes/messageRoutes');
 const userRoutes = require('./routes/userRoutes');
 const settingsRoutes = require('./routes/settingsRoutes');
 const statsRoutes = require('./routes/statsRoutes');
+const websiteAnalyticsRoutes = require('./routes/websiteAnalyticsRoutes');
 const uploadRoutes = require('./routes/uploadRoutes');
 const developerTeamRoutes = require('./routes/developerTeamRoutes');
 
@@ -104,6 +105,7 @@ app.use('/api/messages', messageRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/settings', settingsRoutes);
 app.use('/api/stats', statsRoutes);
+app.use('/api/website-analytics', websiteAnalyticsRoutes);
 app.use('/api/uploads', uploadRoutes);
 app.use('/api/developers', developerTeamRoutes);
 
