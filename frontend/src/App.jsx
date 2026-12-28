@@ -18,6 +18,7 @@ import NotFound from './pages/NotFound';
 import AdminLogin from './pages/admin/AdminLogin';
 import AdminLayout from './pages/admin/AdminLayout';
 import Dashboard from './pages/admin/Dashboard';
+import WebsiteAnalytics from './pages/admin/WebsiteAnalytics';
 import ManagePrograms from './pages/admin/ManagePrograms';
 import ManageGallery from './pages/admin/ManageGallery';
 import ManageNews from './pages/admin/ManageNews';
@@ -68,6 +69,7 @@ export default function App() {
                 }
               >
                 <Route index element={<Dashboard />} />
+                <Route path="analytics" element={<ProtectedRoute roles={CONTENT_ADMINS}><WebsiteAnalytics /></ProtectedRoute>} />
                 <Route
                   path="developer-team"
                   element={
