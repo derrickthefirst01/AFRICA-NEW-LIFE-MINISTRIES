@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   BarChart3,
+  Activity,
   CalendarDays,
   ExternalLink,
   Images,
@@ -35,7 +36,10 @@ import { usePageMeta } from '../../hooks/usePageMeta';
 const NAVIGATION = [
   {
     section: 'Overview',
-    items: [{ label: 'Dashboard', to: '/admin', icon: LayoutDashboard, end: true }],
+    items: [
+      { label: 'Dashboard', to: '/admin', icon: LayoutDashboard, end: true },
+      { label: 'Website Analytics', to: '/admin/analytics', icon: Activity, can: (user) => ['super_admin', 'branch_admin'].includes(user?.role) },
+    ],
   },
   {
     section: 'Content',
