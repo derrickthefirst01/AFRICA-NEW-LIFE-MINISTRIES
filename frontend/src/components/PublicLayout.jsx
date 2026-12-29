@@ -6,6 +6,20 @@ import Footer from './Footer';
 import InstallAppSection from './InstallAppSection';
 import InstallAppFab from './InstallAppFab';
 
+function getTrafficSource() {
+  const params = new URLSearchParams(window.location.search);
+  const taggedSource = params.get('utm_source');
+  const campaign = params.get('utm_campaign') || '';
+  if (taggedSource) return { source: taggedSource, campaign };
+  if (!document.referrer) return { source: 'Direct', campaign: '' };
+  try {
+    const host = new URL(document.referrer).hostname.replace(/^www\./, '');
+    return { source: host || 'Referral', campaign: '' };
+  } catch {
+    return { source: 'Referral', campaign: '' };
+  }
+}
+
 export default function PublicLayout() {
   const location = useLocation();
   useEffect(() => {
@@ -19,7 +33,13 @@ export default function PublicLayout() {
     } catch {
       visitorId = `${Date.now().toString(36)}_${Math.random().toString(36).slice(2)}`;
     }
-    api.post('/website-analytics/track', { visitorId, page: location.pathname || '/' }).catch(() => {});
+    const traffic = getTrafficSource();
+    api.post('/website-analytics/track', {
+      visitorId,
+      page: location.pathname || '/',
+      source: traffic.source,
+      campaign: traffic.campaign,
+    }).catch(() => {});
   }, [location.pathname]);
   return (
     <div className="flex min-h-screen flex-col">
