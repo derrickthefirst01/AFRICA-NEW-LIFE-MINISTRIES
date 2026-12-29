@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /api/
 
 Sitemap: https://africa-new-life-ministries-website.onrender.com/sitemap.xml
