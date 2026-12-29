@@ -2,24 +2,31 @@ import { useEffect } from 'react';
 
 const SITE_NAME = 'Africa New Life Ministries — Bugesera Branch';
 
+function upsertMeta(selector, attribute, key, value) {
+  let tag = document.head.querySelector(selector);
+  if (!tag) {
+    tag = document.createElement('meta');
+    tag.setAttribute(attribute, key);
+    document.head.appendChild(tag);
+  }
+  tag.setAttribute('content', value);
+}
+
 export function usePageMeta(title, description) {
   useEffect(() => {
-    document.title = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
-
-    if (description) {
-      let tag = document.querySelector('meta[name="description"]');
-      if (!tag) {
-        tag = document.createElement('meta');
-        tag.setAttribute('name', 'description');
-        document.head.appendChild(tag);
-      }
-      tag.setAttribute('content', description);
+    const pageTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
+    const canonicalUrl = `${window.location.origin}${window.location.pathname}`;
+    document.title = pageTitle;
+    upsertMeta('meta[name="description"]', 'name', 'description', description || SITE_NAME);
+    upsertMeta('meta[property="og:title"]', 'property', 'og:title', pageTitle);
+    upsertMeta('meta[property="og:description"]', 'property', 'og:description', description || SITE_NAME);
+    upsertMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
     }
-
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle && title) ogTitle.setAttribute('content', `${title} | ${SITE_NAME}`);
-
-    const ogDescription = document.querySelector('meta[property="og:description"]');
-    if (ogDescription && description) ogDescription.setAttribute('content', description);
+    canonical.setAttribute('href', canonicalUrl);
   }, [title, description]);
 }
